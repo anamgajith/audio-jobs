@@ -40,6 +40,18 @@ Selecting a pending job and then updating it lets two workers take the same one:
 
 Design choices and their trade-offs are in [DECISIONS.md](DECISIONS.md).
 
-## Not built yet
+## Status: in progress
 
-Transcription, retries, auth, UI and deployment. A worker that crashes after claiming leaves its job in `processing`. File type is checked from the first bytes only, not by decoding.
+**Works now**
+- Upload endpoint with type and size checks
+- A `pending` job row per upload; the file is removed if the insert fails
+- Workers that claim each job exactly once
+
+A claimed job is only printed; nothing processes the audio yet.
+
+**Next**
+- Recover jobs from crashed workers, and retries
+- Transcription, decoding the audio to check it is real
+- Cleanup of orphaned files
+
+**Known limits:** a worker that crashes after claiming leaves its job in `processing`. File type is checked from the first bytes only. There is no auth, UI or deployment.
