@@ -45,7 +45,7 @@ Design choices and their trade-offs are in [DECISIONS.md](DECISIONS.md).
 **Works now**
 - Upload endpoint with type and size checks
 - A `pending` job row per upload; the file is removed if the insert fails
-- Workers that claim each job exactly once
+- Workers that never claim the same job twice
 
 A claimed job is only printed; nothing processes the audio yet.
 
