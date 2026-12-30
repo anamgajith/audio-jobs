@@ -17,8 +17,8 @@ test('claims pending jobs oldest first, then finds nothing', async (t) => {
   const newer = await add('1 minute');
   const older = await add('2 minutes');
 
-  assert.equal(await claimJob(pool), older);
-  assert.equal(await claimJob(pool), newer);
+  assert.equal((await claimJob(pool))?.id, older);
+  assert.equal((await claimJob(pool))?.id, newer);
   assert.equal(await claimJob(pool), null);
 
   const { rows } = await pool.query('SELECT DISTINCT status FROM jobs');

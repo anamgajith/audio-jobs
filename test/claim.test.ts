@@ -13,8 +13,8 @@ test('two workers never claim the same job', async (t) => {
   // concurrent queries separate connections, like two real processes.
   const work = async () => {
     const claimed: string[] = [];
-    let id: string | null;
-    while ((id = await claimJob(pool))) claimed.push(id);
+    let job;
+    while ((job = await claimJob(pool))) claimed.push(job.id);
     return claimed;
   };
   const all = (await Promise.all([work(), work()])).flat();
